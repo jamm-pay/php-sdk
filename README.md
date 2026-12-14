@@ -46,3 +46,19 @@ carries neither.
 
 OAuth2 token requests are excluded: they go to the identity service, which is
 not versioned.
+
+## Custom headers
+
+You can send extra headers on every API request, for example to identify a plugin built on the SDK:
+
+```php
+$jamm = new \Jamm\Client(
+    clientId: 'client-id',
+    clientSecret: 'client-secret',
+    headers: ['Jamm-Integration' => 'my-plugin:1.0.0'],
+);
+```
+
+The SDK's own headers (`Accept`, `Authorization`, `Content-Type`, `Jamm-API-Version`, `Jamm-Merchant`, `Jamm-SDK-Version`, `User-Agent`) cannot be overridden. Passing one, an invalid header name or value, or the same name twice throws a `ConfigException`.
+
+The SDK keeps one configuration per PHP process. Every `new \Jamm\Client(...)` or `Jamm\Config::init(...)` replaces it, headers included, for all clients created earlier. Pass the same `headers` each time you initialize the SDK.

@@ -38,6 +38,7 @@ class Client
      * @param string $environment Environment (prod, staging, local)
      * @param bool $platform Set to true for platform mode (call API on behalf of merchants)
      * @param string|null $apiVersion Pin an API version (YYYY-MM-DD) no newer than ApiVersion::VALUE; null uses it
+     * @param array<string, string> $headers Extra headers sent on every API request; the SDK's own headers cannot be overridden
      */
     public function __construct(
         string $clientId,
@@ -45,9 +46,10 @@ class Client
         string $environment = Config::ENV_PROD,
         bool $platform = false,
         ?string $apiVersion = null,
+        array $headers = [],
     ) {
         // Initialize the global config
-        Config::init($clientId, $clientSecret, $environment, $platform, $apiVersion);
+        Config::init($clientId, $clientSecret, $environment, $platform, $apiVersion, $headers);
 
         // Initialize services
         $this->customer = new Customer();

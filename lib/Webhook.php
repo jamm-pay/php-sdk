@@ -4,6 +4,7 @@ namespace Jamm;
 
 use Jamm\Config;
 use OpenAPI\Client\Model\V1ChargeMessage;
+use OpenAPI\Client\Model\V1ChargeMessageStatus;
 use OpenAPI\Client\Model\V1ContractMessage;
 use OpenAPI\Client\Model\V1UserAccountMessage;
 use OpenAPI\Client\Model\V1EventType;
@@ -11,6 +12,11 @@ use OpenAPI\Client\Model\V1MerchantWebhookMessage;
 
 final class Webhook
 {
+    // Proto numbers for charge status; OpenAPI models expose enum names only.
+    private const WIRE_NUMBERS = [
+        V1ChargeMessageStatus::class => [0, 1, 2, 3, 4, 5, 6],
+    ];
+
     /**
      * Parse received webhook payload into a typed message object.
      *
@@ -157,6 +163,9 @@ final class Webhook
         // to the enum's first member (the *_UNSPECIFIED zero value).
         if (is_int($value) && class_exists($class) && method_exists($class, 'getAllowableEnumValues')) {
             $values = $class::getAllowableEnumValues();
+            if (isset(self::WIRE_NUMBERS[$class])) {
+                $values = array_combine(self::WIRE_NUMBERS[$class], $values);
+            }
             return $values[$value] ?? $values[0];
         }
 
@@ -210,10 +219,10 @@ final class Webhook
      * Verify the HMAC signature over the exact received bytes and parse, in one step.
      *
      * This is the recommended entry point. The backend signs the raw `content` bytes it
-     * transmits, produced by Go's JSON encoder which HTML-escapes & < > as &amp; &lt;
-     * &gt;. Re-serializing the parsed content (as verify() does via json_encode) does not
-     * reproduce those escapes, so its digest no longer matches. This slices the raw
-     * `content` substring out of $rawBody verbatim and HMACs that.
+     * transmits. On API version 2026-08-26 they escape & < > as \u0026 \u003c \u003e;
+     * later versions may send them unescaped. Re-serializing the parsed content (as verify()
+     * does via json_encode) need not reproduce those bytes, so its digest may not match.
+     * This slices the raw `content` substring out of $rawBody verbatim and HMACs that.
      *
      * @throws \Jamm\Exception\InvalidArgumentException
      * @throws \Jamm\Exception\InvalidSignatureException

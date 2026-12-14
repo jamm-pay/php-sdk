@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-14
+
+### Added
+
+- `headers` option on `Jamm\Client` and `Jamm\Config::init`: extra headers sent on every API request, for example to identify a plugin built on the SDK. The SDK's own headers (`Accept`, `Authorization`, `Content-Type`, `Jamm-API-Version`, `Jamm-Merchant`, `Jamm-SDK-Version`, `User-Agent`) cannot be overridden; passing one, an invalid header name or value, or the same name twice throws a `ConfigException`.
+
 ## [0.10.0] - 2026-11-19
 
 ### Added

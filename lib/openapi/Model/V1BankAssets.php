@@ -404,7 +404,7 @@ class V1BankAssets implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets terms_url
      *
-     * @param string|null $terms_url Contains URL to the terms of service of the bank.  See Figma for more information: https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=174-10898&t=oyEUrdVtFOMV9xut-4
+     * @param string|null $terms_url Contains URL to the terms of service of the bank.
      *
      * @return self
      */

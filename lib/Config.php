@@ -26,7 +26,7 @@ final class Config
     /**
      * SDK version, updated through build pipeline.
      */
-    public const VERSION = '0.10.0';
+    public const VERSION = '0.11.0';
 
     private static ?self $instance = null;
 
@@ -36,6 +36,16 @@ final class Config
      */
     private ?ApiClientContext $apiClientContext = null;
 
+    public const RESERVED_HEADERS = [
+        'accept',
+        'authorization',
+        'content-type',
+        'jamm-api-version',
+        'jamm-merchant',
+        'jamm-sdk-version',
+        'user-agent',
+    ];
+
     private function __construct(
         public readonly string $clientId,
         public readonly string $clientSecret,
@@ -44,6 +54,7 @@ final class Config
         public readonly string $oauth2BaseUrl,
         public readonly string $mode,
         public readonly string $apiVersion,
+        public readonly array $headers = [],
     ) {}
 
     /**
@@ -63,6 +74,13 @@ final class Config
      * ```php
      * Config::init('client-id', 'client-secret', 'prod', apiVersion: '2026-08-26');
      * ```
+     *
+     * @example Send extra headers on every API request
+     * ```php
+     * Config::init('client-id', 'client-secret', 'prod', headers: ['Jamm-Integration' => 'my-plugin:1.0.0']);
+     * ```
+     *
+     * @param array<string, string> $headers Extra headers sent on every API request; names in RESERVED_HEADERS are rejected
      */
     public static function init(
         string $clientId,
@@ -70,6 +88,7 @@ final class Config
         string $environment = self::ENV_PROD,
         bool $platform = false,
         ?string $apiVersion = null,
+        array $headers = [],
     ): self {
         // Validation: Ensure we don't have empty credentials
         if (empty($clientId) || empty($clientSecret)) {
@@ -77,6 +96,7 @@ final class Config
         }
 
         $apiVersion = self::resolveApiVersion($apiVersion);
+        $headers = self::validateHeaders($headers);
 
         $mode = $platform ? self::MODE_PLATFORM : self::MODE_MERCHANT;
 
@@ -91,9 +111,37 @@ final class Config
             oauth2BaseUrl: self::getOAuth2Url($environment, $mode),
             mode: $mode,
             apiVersion: $apiVersion,
+            headers: $headers,
         );
 
         return self::$instance;
+    }
+
+    /**
+     * @return array<string, string>
+     * @throws ConfigException
+     */
+    private static function validateHeaders(array $headers): array
+    {
+        $seen = [];
+        foreach ($headers as $name => $value) {
+            if (!is_string($name) || !preg_match('/^[!#$%&\'*+.^_`|~0-9A-Za-z-]+\z/', $name)) {
+                throw new ConfigException('invalid header name "' . $name . '"');
+            }
+            $lower = strtolower($name);
+            if (in_array($lower, self::RESERVED_HEADERS, true)) {
+                throw new ConfigException("header \"{$name}\" is set by the SDK and cannot be overridden");
+            }
+            if (isset($seen[$lower])) {
+                throw new ConfigException("header \"{$name}\" is given more than once");
+            }
+            $seen[$lower] = true;
+            if (!is_string($value) || preg_match('/[\x00-\x08\x0A-\x1F\x7F]/', $value)) {
+                throw new ConfigException("invalid value for header \"{$name}\"");
+            }
+        }
+
+        return $headers;
     }
 
     private static function resolveApiVersion(?string $apiVersion): string
@@ -176,7 +224,7 @@ final class Config
         $conf = new Configuration();
         $conf->setHost($this->apiBaseUrl);
 
-        $headers = [
+        $headers = $this->headers + [
             'Jamm-SDK-Version' => 'php:' . self::VERSION,
             'Authorization'    => 'Bearer ' . $token,
             'Content-Type'     => 'application/json',

@@ -778,7 +778,7 @@ class V1Bank implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets operating
      *
-     * @param bool|null $operating True when bank is operating, false when its not. Core UI is expected to navigate user to out-of-service page when this flag is set to false.  See Figma for more information: https://www.figma.com/design/7cabcqjzvKl9IwzvJCuQEW/Jamm-%CE%B2-UI-design?node-id=304-11253&t=oyEUrdVtFOMV9xut-4
+     * @param bool|null $operating True when bank is operating, false when it's not.
      *
      * @return self
      */

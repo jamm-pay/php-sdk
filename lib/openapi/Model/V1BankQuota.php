@@ -35,7 +35,6 @@ use \OpenAPI\Client\ObjectSerializer;
  * V1BankQuota Class Doc Comment
  *
  * @category Class
- * @description See Google Spreadsheet for more information: https://docs.google.com/spreadsheets/d/1sxklqXzTGt-E7FgXB801d12Az8pbpZgs/edit?gid&#x3D;1684227518#gid&#x3D;1684227518
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -352,7 +351,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offline_purchase_limit_per_charge_with_kyc
      *
-     * @param int|null $offline_purchase_limit_per_charge_with_kyc offline_purchase_limit_per_charge_with_kyc
+     * @param int|null $offline_purchase_limit_per_charge_with_kyc Maximum amount of money that can be transferred in a single transaction, when customer has completed KYC.
      *
      * @return self
      */
@@ -379,7 +378,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offline_purchase_limit_per_charge_without_kyc
      *
-     * @param int|null $offline_purchase_limit_per_charge_without_kyc offline_purchase_limit_per_charge_without_kyc
+     * @param int|null $offline_purchase_limit_per_charge_without_kyc Maximum amount of money that can be transferred in a single transaction, when customer has not completed KYC.
      *
      * @return self
      */
@@ -406,7 +405,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offline_purchase_limit_per_day_with_kyc
      *
-     * @param int|null $offline_purchase_limit_per_day_with_kyc offline_purchase_limit_per_day_with_kyc
+     * @param int|null $offline_purchase_limit_per_day_with_kyc Maximum amount of money that can be transferred in a single day, when customer has completed KYC.
      *
      * @return self
      */
@@ -433,7 +432,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offline_purchase_limit_per_day_without_kyc
      *
-     * @param int|null $offline_purchase_limit_per_day_without_kyc offline_purchase_limit_per_day_without_kyc
+     * @param int|null $offline_purchase_limit_per_day_without_kyc Maximum amount of money that can be transferred in a single day, when customer has not completed KYC.
      *
      * @return self
      */
@@ -460,7 +459,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subscription_purchase_limit_per_charge_with_kyc
      *
-     * @param int|null $subscription_purchase_limit_per_charge_with_kyc subscription_purchase_limit_per_charge_with_kyc
+     * @param int|null $subscription_purchase_limit_per_charge_with_kyc Maximum amount of money that can be transferred in a subscription transaction, when customer has completed KYC.
      *
      * @return self
      */
@@ -487,7 +486,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subscription_purchase_limit_per_charge_without_kyc
      *
-     * @param int|null $subscription_purchase_limit_per_charge_without_kyc subscription_purchase_limit_per_charge_without_kyc
+     * @param int|null $subscription_purchase_limit_per_charge_without_kyc Maximum amount of money that can be transferred in a subscription transaction, when customer has not completed KYC.
      *
      * @return self
      */
@@ -514,7 +513,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subscription_purchase_limit_per_day_with_kyc
      *
-     * @param int|null $subscription_purchase_limit_per_day_with_kyc subscription_purchase_limit_per_day_with_kyc
+     * @param int|null $subscription_purchase_limit_per_day_with_kyc Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has completed KYC.
      *
      * @return self
      */
@@ -541,7 +540,7 @@ class V1BankQuota implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subscription_purchase_limit_per_day_without_kyc
      *
-     * @param int|null $subscription_purchase_limit_per_day_without_kyc subscription_purchase_limit_per_day_without_kyc
+     * @param int|null $subscription_purchase_limit_per_day_without_kyc Maximum amount of money that can be transferred in a single day in subscription transactions, when customer has not completed KYC.
      *
      * @return self
      */

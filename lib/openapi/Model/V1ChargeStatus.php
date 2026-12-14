@@ -73,7 +73,7 @@ class V1ChargeStatus
             self::CHARGE_STATUS_BLOCKING,
             self::CHARGE_STATUS_CANCELLED,
             self::CHARGE_STATUS_REFUNDED,
-            self::CHARGE_STATUS_PENDING
+            self::CHARGE_STATUS_PENDING,
         ];
     }
 }
