@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-23
+
+### Fixed
+
+- The OAuth2 access token is now renewed 30 seconds before it expires. Previously it could be used for up to 30 seconds after expiry.
+- Long-running processes (queue workers, Laravel Octane) no longer keep sending the first access token after it expires.
+- The access token request now times out after 30 seconds (10 seconds to connect). Previously it had no overall limit.
+- A token response without `access_token` throws an `OAuthException` instead of a `TypeError`, and is not cached.
+
+### Changed
+
+- The minimum Guzzle version is now 7.4.5. Some older versions keep the access token on a redirect from HTTPS to HTTP.
+
 ## [0.11.0] - 2026-12-14
 
 ### Added

@@ -26,7 +26,7 @@ final class Config
     /**
      * SDK version, updated through build pipeline.
      */
-    public const VERSION = '0.11.0';
+    public const VERSION = '0.11.1';
 
     private static ?self $instance = null;
 
@@ -219,14 +219,14 @@ final class Config
 
     private function buildApiClientContext(?string $merchant): ApiClientContext
     {
-        $token = OAuth::getAccessToken();
+        $authorization = 'Bearer ' . OAuth::getAccessToken();
 
         $conf = new Configuration();
         $conf->setHost($this->apiBaseUrl);
 
         $headers = $this->headers + [
             'Jamm-SDK-Version' => 'php:' . self::VERSION,
-            'Authorization'    => 'Bearer ' . $token,
+            'Authorization'    => $authorization,
             'Content-Type'     => 'application/json',
             'Accept'           => 'application/json',
         ];
@@ -241,6 +241,13 @@ final class Config
         $stack->push(Middleware::mapRequest(
             static fn (RequestInterface $request): RequestInterface => $request->withHeader('Jamm-API-Version', $apiVersion),
         ), 'jamm_api_version');
+        // Outside the redirect middleware, so Guzzle's removal of Authorization on a cross-origin redirect stands.
+        // Renews only the client default; a header the caller set on the request is left alone.
+        $stack->before('allow_redirects', Middleware::mapRequest(
+            fn(RequestInterface $request): RequestInterface => self::$instance === $this && $request->getHeaderLine('Authorization') === $authorization
+                ? $request->withHeader('Authorization', 'Bearer ' . OAuth::getAccessToken())
+                : $request,
+        ), 'jamm_access_token');
 
         $http = new GuzzleClient([
             'handler' => $stack,
